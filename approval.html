@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Approval</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Approval Izin</h2>
+<div id="data"></div>
+<a href="dashboard.html">Kembali</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<!-- INI YANG KAMU LUPA -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script src="firebase.js"></script>
+<script>
+db.ref("izin").on("value", (snapshot) => {
+  let data = snapshot.val();
+  let html = "";
+
+  for (let id in data) {
+    let d = data[id];
+
+    html += `
+      <p>
+      ${d.jenis} | ${d.tanggal} | ${d.status}<br>
+      <button onclick="approve('${id}')">Approve</button>
+      <button onclick="reject('${id}')">Reject</button>
+      </p>
+    `;
+  }
+
+  document.getElementById("data").innerHTML = html;
+});
+
+function approve(id){
+  db.ref("izin/" + id).update({
+    status: "approved"
+  });
+}
+
+function reject(id){
+  db.ref("izin/" + id).update({
+    status: "rejected"
+  });
+}
+</script>
+</body>
+</html>

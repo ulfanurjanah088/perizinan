@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ajukan Izin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Ajukan Izin</h2>
+
+<select id="jenis">
+  <option>Sakit</option>
+  <option>Cuti</option>
+  <option>Izin Pribadi</option>
+</select>
+
+<input type="date" id="tanggal">
+<textarea id="alasan" placeholder="Alasan"></textarea>
+
+<button onclick="kirim()">Kirim</button>
+<a href="dashboard.html">Kembali</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<!-- INI YANG WAJIB ADA -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script src="firebase.js"></script>
+
+<script>
+function kirim(){
+  let jenis = document.getElementById("jenis").value;
+  let tanggal = document.getElementById("tanggal").value;
+  let alasan = document.getElementById("alasan").value;
+
+  db.ref("izin").push({
+    jenis: jenis,
+    tanggal: tanggal,
+    alasan: alasan,
+    status: "pending"
+  })
+  .then(() => {
+    alert("Izin berhasil dikirim!");
+  })
+  .catch(err => {
+    alert(err.message);
+  });
+}
+</script>
+
+</body>
+</html>

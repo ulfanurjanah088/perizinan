@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Dashboard</h2>
+
+<a href="ajukan.html">Ajukan Izin</a>
+<a href="approval.html">Approval (Atasan)</a>
+<a href="laporan.html">Laporan (Admin)</a>
+
+<button onclick="logout()">Logout</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="firebase.js"></script>
+
+<script>
+function logout(){
+  auth.signOut().then(()=> window.location="index.html");
+}
+</script>
+
+</body>
+</html>
